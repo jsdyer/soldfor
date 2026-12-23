@@ -1,0 +1,201 @@
+{
+  "edition": "2026-12-22",
+  "sources": [
+    {
+      "file": "gcsurplus-2025-07-01--2025-12-31-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2025-07-01--2025-12-31-eng.zip",
+      "sha256": "14fc236a688ed1e4a0f89393308e59af549526ac02926dfb6dfab944ffb33ee4",
+      "count": 15347,
+      "period": "2025-07-01 to 2025-12-31"
+    },
+    {
+      "file": "gcsurplus-2025-01-01--2025-06-30-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2025-01-01--2025-06-30-eng.zip",
+      "sha256": "6a1aca10aafe16c86086a62966cf8442740416e62dd6e865509c35a68c898308",
+      "count": 14091,
+      "period": "2025-01-01 to 2025-06-30"
+    },
+    {
+      "file": "gcsurplus-2024-07-01--2024-12-31-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2024-07-01--2024-12-31-eng.zip",
+      "sha256": "c69c68e2f2388501552a51efbb35241d2ee1fb1a0da5155ab5c5b6977c2c8bcc",
+      "count": 13577,
+      "period": "2024-07-01 to 2024-12-31"
+    },
+    {
+      "file": "gcsurplus-2024-01-01--2024-06-30-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2024-01-01--2024-06-30-eng.zip",
+      "sha256": "5dca865936f847c9f996733fd9e349d6bbeabd3a0a9bbe242dddb4cb186d5c08",
+      "count": 15830,
+      "period": "2024-01-01 to 2024-06-30"
+    },
+    {
+      "file": "gcsurplus-2023-07-01--2023-12-31-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2023-07-01--2023-12-31-eng.zip",
+      "sha256": "7e283a35a9ce399142f46e74f77e431bc2b6f9b1f0deb471bd788e2d956dd878",
+      "count": 13236,
+      "period": "2023-07-01 to 2023-12-31"
+    },
+    {
+      "file": "gcsurplus-2023-01-01--2023-06-30-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2023-01-01--2023-06-30-eng.zip",
+      "sha256": "b068c9b84e96faabbe4dc89206a91c495c9db8bd2a5c55a9518ddf9e389ebd0a",
+      "count": 12914,
+      "period": "2023-01-01 to 2023-06-30"
+    },
+    {
+      "file": "gcsurplus-2022-07-01--2022-12-31-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2022-07-01--2022-12-31-eng.zip",
+      "sha256": "971a0724ab55216320995620fc9d56ed01cb9b0f41a7dc08d4cca4d2f4e5a30b",
+      "count": 11815,
+      "period": "2022-07-01 to 2022-12-31"
+    },
+    {
+      "file": "gcsurplus-2022-01-01--2022-06-30-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2022-01-01--2022-06-30-eng.zip",
+      "sha256": "87a71737f24d1a30953744dac960d53e061be101c42ad5c9fbe32f805a7fa9b3",
+      "count": 11731,
+      "period": "2022-01-01 to 2022-06-30"
+    },
+    {
+      "file": "gcsurplus-2021-07-01--2021-12-31-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2021-07-01--2021-12-31-eng.zip",
+      "sha256": "9759fabe9778b6dc76f38f9af20ecb9c3ead221514c9baa5c3b917586fd8e40c",
+      "count": 10946,
+      "period": "2021-07-01 to 2021-12-31"
+    },
+    {
+      "file": "gcsurplus-2021-04-01--2021-06-30-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2021-04-01--2021-06-30-eng.zip",
+      "sha256": "b74658e4e41d187e1ef5e249fba1197d5b8c46fe02a9d46a35d20726abab2d38",
+      "count": 6524,
+      "period": "2021-04-01 to 2021-06-30"
+    },
+    {
+      "file": "gcsurplus-2021-01-01--2021-03-31-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2021-01-01--2021-03-31-eng.zip",
+      "sha256": "904024f50df8b9cbaba4924fc8eb4924231152ce60a36b7fb78f0848f21745a6",
+      "count": 4887,
+      "period": "2021-01-01 to 2021-03-31"
+    },
+    {
+      "file": "gcsurplus-2020-10-01--2020-12-31-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2020-10-01--2020-12-31-eng.zip",
+      "sha256": "45acc53617dcc09a599b93aa9d7669660a8310b070dee762c1df26ee051f6be4",
+      "count": 6020,
+      "period": "2020-10-01 to 2020-12-31"
+    },
+    {
+      "file": "gcsurplus-2020-07-01--2020-09-30-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2020-07-01--2020-09-30-eng.zip",
+      "sha256": "0adda56e27acca20c986dd091a3f59fbe2b81438c2d4d75ba91d0abe981ecbb2",
+      "count": 4010,
+      "period": "2020-07-01 to 2020-09-30"
+    },
+    {
+      "file": "gcsurplus-2020-01-01--2020-03-31-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2020-01-01--2020-03-31-eng.zip",
+      "sha256": "bf21a94cb59184bbe141e140eae28486fd30a0d30ffb440822fdb0a666c54bf4",
+      "count": 6257,
+      "period": "2020-01-01 to 2020-03-31"
+    },
+    {
+      "file": "gcsurplus-2019-10-01--2019-12-31-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2019-10-01--2019-12-31-eng.zip",
+      "sha256": "a854778cca8fbb5443de459e7a0d54d0cc975e08fdc25e01caaf399d02c33ba8",
+      "count": 8155,
+      "period": "2019-10-01 to 2019-12-31"
+    },
+    {
+      "file": "gcsurplus-2019-07-01--2019-09-30-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2019-07-01--2019-09-30-eng.zip",
+      "sha256": "1100c75441ecfeb885e18b3ea9594de6d507fa805cecf6c57d3234cd3708f1fa",
+      "count": 7540,
+      "period": "2019-07-01 to 2019-09-30"
+    },
+    {
+      "file": "gcsurplus-2019-04-01--2019-06-30-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2019-04-01--2019-06-30-eng.zip",
+      "sha256": "9f01bd06f1b612b3b1c09eff8e060aa6e2547eaac5905714ab3d94f2323b8cfb",
+      "count": 7476,
+      "period": "2019-04-01 to 2019-06-30"
+    },
+    {
+      "file": "gcsurplus-2019-01-01--2019-03-31-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2019-01-01--2019-03-31-eng.zip",
+      "sha256": "ffe9353f2bbf205bd3cc55b94d4c70c17e850aab708f3c4c71846cda9152d396",
+      "count": 6034,
+      "period": "2019-01-01 to 2019-03-31"
+    },
+    {
+      "file": "gcsurplus-2018-10-01--2018-12-31-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2018-10-01--2018-12-31-eng.zip",
+      "sha256": "0c8926ce7813b391a02113b6a2a0e6e4ac15d4d5640ab9b8242059d3148cc64d",
+      "count": 6705,
+      "period": "2018-10-01 to 2018-12-31"
+    },
+    {
+      "file": "gcsurplus-2018-07-01--2018-09-30-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2018-07-01--2018-09-30-eng.zip",
+      "sha256": "4edbd8ea89929bed9edb3a4c505e713f77b67b8a2be1260b61750f9c943b5b2b",
+      "count": 6212,
+      "period": "2018-07-01 to 2018-09-30"
+    },
+    {
+      "file": "gcsurplus-2018-04-01--2018-06-30-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2018-04-01--2018-06-30-eng.zip",
+      "sha256": "9967573999d7abaa9a884bbae012e061c479625a7dccf472e8b9c790930d7fc8",
+      "count": 7621,
+      "period": "2018-04-01 to 2018-06-30"
+    },
+    {
+      "file": "gcsurplus-2018-01-01--2018-03-31-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2018-01-01--2018-03-31-eng.zip",
+      "sha256": "bf8164ca5d32d05ea9a20bab07fd79a0383f8c7135449aa5b3418e83066368f8",
+      "count": 6454,
+      "period": "2018-01-01 to 2018-03-31"
+    },
+    {
+      "file": "gcsurplus-2017-10-01--2017-12-31-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2017-10-01--2017-12-31-eng.zip",
+      "sha256": "02d85b139eb42bcd171c903a769edeab529f495ddb6c96db44a50506cafb6b0a",
+      "count": 7448,
+      "period": "2017-10-01 to 2017-12-31"
+    },
+    {
+      "file": "gcsurplus-2017-07-01--2017-09-30-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2017-07-01--2017-09-30-eng.zip",
+      "sha256": "5e7918bff3d67cc3c03efa6556e6e215769acb42fd23ef563b9205bf3e268a88",
+      "count": 7198,
+      "period": "2017-07-01 to 2017-09-30"
+    },
+    {
+      "file": "gcsurplus-2017-02-21--2017-08-21-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2017-02-21--2017-08-21-eng.zip",
+      "sha256": "f1fbe01b43b02e85aea43a9bc556d190e553d3c1c2f5e0cfe2f1e2f98eb791b0",
+      "count": 14641,
+      "period": "2017-02-21 to 2017-08-21"
+    },
+    {
+      "file": "gcsurplus-2016-08-21--2017-02-20-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2016-08-21--2017-02-20-eng.zip",
+      "sha256": "befdfbeb06b257b29cc931c4c61dcafe1e2d5ebec7d02c413b6e5accf8a6ccb6",
+      "count": 14080,
+      "period": "2016-08-21 to 2017-02-20"
+    },
+    {
+      "file": "gcsurplus-2016-02-21--2016-08-20-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2016-02-21--2016-08-20-eng.zip",
+      "sha256": "345631e942318c9075d03f81a1e98f9308e15ff21ae1d29083ec174378c2a731",
+      "count": 15796,
+      "period": "2016-02-21 to 2016-08-20"
+    },
+    {
+      "file": "gcsurplus-2015-08-21--2016-02-20-eng.zip",
+      "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2015-08-21--2016-02-20-eng.zip",
+      "sha256": "4e16a69e6f3f4e8d9a48e49bbad815896bd860e9271f3e903ed2a31a42b2186f",
+      "count": 13282,
+      "period": "2015-08-21 to 2016-02-20"
+    }
+  ]
+}

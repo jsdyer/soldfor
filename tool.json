@@ -1,16 +1,24 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "soldfor",
+  "title": "Sold For",
+  "description": "Guess which surplus lot sold for more. Search federal auction records by item and town to compare minimum bids with final prices.",
+  "category": "disclosures",
+  "tags": [
+    "GCSurplus",
+    "auctions",
+    "public surplus",
+    "used equipment",
+    "vehicles",
+    "government sales",
+    "price game"
+  ],
+  "icon": "gavel",
+  "url": "/soldfor/",
+  "source": "https://github.com/jsdyer/soldfor",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Public Services and Procurement Canada publishes GCSurplus sales in dated ZIP files. This edition spans August 2015 to December 2025 with gaps and overlapping releases."
   }
 }

@@ -1,40 +1,46 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="soldfor">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="referrer" content="no-referrer">
+<title>Search Canadian government auctions and guess sold prices · CoolCode</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<link rel="preload" href="./display.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<a class="skip" href="#main">Skip to tool</a>
+<header><nav class="wrap"><a href="https://coolcode.ca/"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#28213e"/><path fill="#ffda48" d="m5 28 22-22 14 1 1 15-22 20Z"/><circle cx="33" cy="15" r="4" fill="#28213e"/></svg>CoolCode.ca</a><a href="#method" id="how">Sources &amp; method ↓</a></nav>
+<div class="wrap hero"><div><p class="kicker">GCSurplus &nbsp; / &nbsp; Canada</p><h1>{{TITLE}}<span>!</span></h1><p class="intro">A piano or a canoe? Guess which lot sold for more, then look up what the government sold in your town.</p>{{COMMITMENTS}}</div>
+<div class="stamp" aria-hidden="true"><svg viewBox="0 0 180 130"><g stroke="#251e36" stroke-width="4" fill="#ffdc59" stroke-linejoin="round"><path d="M17 23H128l33 44-32 43H17Z"/><path d="M12 16H123l33 44-32 43H12Z" fill="#fff6d7"/><circle cx="128" cy="60" r="7" fill="#ffe552"/><path d="M133 60q60-19 30 36-27 47-7 29" fill="none"/><path d="M27 25v68" stroke-dasharray="6 5" stroke-width="2"/><g transform="rotate(-21 76 60)"><path d="M45 41h54v12H45zM42 33h15v28H42zm51 0h15v28H93zM69 53h12v39H69z" fill="#fb8551"/></g></g></svg></div></div></header><main class="wrap" id="main"><div id="loading" class="bad" role="status">Loading the public records…<noscript> Enable JavaScript to explore the tables. The official sources are linked below.</noscript></div><div id="app" hidden><div class="switch" aria-label="Choose a view" role="group"><button id="play">Play the game</button><button id="browse">Search all sales</button></div>
+<section id="game">
+<div class="row heading"><h2>Which sold for more?</h2><div class="flow"><span class="counter" id="round"></span><span class="counter" id="score"></span></div></div>
+<div id="lots"></div>
+<div class="row" id="answer"><div aria-live="polite" id="result"></div><button id="advance" class="btn primary" hidden>Next pair →</button></div>
+<div id="proof"></div>
+<p class="note">Illustrations of the lots · Prices in Canadian dollars for the whole lot · All rounds use published sale prices.</p>
+</section>
+<section id="archive" hidden><div class="row"><h2>Find a past sale</h2><button id="copy" class="btn">Copy search link</button></div>
+<div class="filters"><label>Item, town or contract ID<input id="term" type="search" placeholder="Try canoe or Langley" maxlength="140"></label>
+<label>Closing year<select id="year"></select></label><label>Location code<select id="region"></select></label>
+<label>Order by<select id="order"><option value="recent">Newest first</option><option value="high">Highest price</option><option value="low">Lowest price</option></select></label></div>
+<div class="chips" id="presets"></div>
+<p class="note">Each year loads separately. All years loads about 28 MB before compression. Coverage starts in August 2015 and has gaps, including spring 2020.</p>
+<div class="row" id="countrow"><h3 id="summary" aria-live="polite"></h3><button id="clear">Clear filters</button></div>
+<p id="error" class="bad" hidden></p><div id="sales"></div>
+<div id="pages" class="row"><button id="prev" class="btn">← Previous</button><span id="number"></span><button class="btn" id="next">Next →</button></div>
+</section></div>
+<!-- common-use-links -->
+<details id="method"><summary>Sources &amp; method</summary><h2>What the price means</h2><p>The <a href="https://open.canada.ca/data/en/dataset/1a09c5c1-3554-4b70-9e53-6322a72ec7d4">GCSurplus archive</a> from Public Services and Procurement Canada lists auction amounts. Search a year by closing date. A row may cover several items or a contract. Check condition, quantity and pickup terms before using an amount as a comparison. Taxes, transport and repairs can change the total cost.</p>
+<p>For one point per round, pick the higher sold amount, regardless of minimum bid. After each choice you can check both CSV records. For the opening pair see records 3,926 and 3,037 in the <a href="https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2025-07-01--2025-12-31-eng.zip">July–December 2025 ZIP</a>. Count the header as 1. Use the sale ID to find the record if your viewer splits quoted lines. The game uses selected examples. A remix pairs these examples again.</p>
+<p>We checked 28 English ZIPs with 275,827 source rows and 272,081 different contract IDs. The two overlapping 2017 files share 3,737 IDs. Matching ID, date, location, displayed title and amounts appear together with all source references. Different versions of one ID are flagged and kept separate. That gives 272,097 displayed records, not a count of distinct goods. We do not sum the archive.</p>
+<p>Look for the seller’s original wording. We keep location codes as printed, mark missing towns and omit contact, address and comment columns. A few labels containing possible contact information are withheld. If the source has a negative minimum we mark it for review. Fractional amounts appear as supplied. A missing year or search result cannot establish that nothing sold.</p><p>Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Shared links contain your selection and search text. Check before sharing.</p></details>
+</main>
+<footer class="wrap"><div class="row"><span>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a></span><span>Data checked <time id="date">2026-12-22</time> · Canadian dollars</span></div>
+<p>Searches and comparisons stay in your browser. The site counter receives the tool ID only. Source links open the publisher’s site.</p>
+<nav><a href="https://coolcode.ca/surplus-crown/">Public land sales</a><a href="https://coolcode.ca/citycheques/">City Cheques</a> <a href="{{SOURCE_URL}}">Source code</a> {{ISSUE_LINK}}</nav></footer>
+</body></html>
