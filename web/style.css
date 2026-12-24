@@ -339,37 +339,40 @@ main {
   --field: #fffdf6;
 }
 body {
-  background:
-    linear-gradient(#ff9b62, #ffb368) top/100% 383px no-repeat,
-    var(--bg);
+  background: var(--bg);
 }
 .wrap {
   max-width: 1050px;
 }
 header nav {
   border-bottom: 2px solid #35253660;
+  min-height: 45px;
 }
 .hero {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
   align-items: center;
-  padding: 24px 0 22px;
+  padding: 14px 0;
+  grid-template-columns: minmax(0, 1fr) 14%;
+  gap: 12px;
 }
 .intro {
-  font-weight: 540;
-  max-width: 54ch;
-  margin-top: 5px;
+  font-weight: 650;
+  max-width: 40ch;
+  grid-column: 2;
+  grid-row: 1/3;
+  margin: 0;
 }
 .stamp {
-  width: 21%;
+  width: 100%;
   transform: rotate(-12deg);
-  margin-right: 4%;
+  max-width: 138px;
 }
 h1 {
-  font-size: clamp(4rem, 7.7vw, 6.1rem);
+  font-size: clamp(3.3rem, 6.5vw, 5.3rem);
   font-weight: 790;
   letter-spacing: -0.036em;
   word-spacing: 0.045em;
+  grid-column: 1;
 }
 h1 span {
   color: #fff6d6;
@@ -399,14 +402,14 @@ h2 {
 }
 #game,
 #archive {
-  padding: 25px 30px 23px;
+  padding: 20px 26px;
   border-radius: 0 20px 20px 20px;
   background: #fffdf0;
   border: 3px solid;
   box-shadow: 0 6px #241f35;
 }
 .heading {
-  margin-bottom: 18px;
+  margin-bottom: 15px;
 }
 .heading .flow {
   gap: 8px;
@@ -433,7 +436,7 @@ h2 {
   content: 'VS';
   position: absolute;
   left: 50%;
-  top: 43%;
+  top: 41%;
   transform: translate(-50%, -50%) rotate(-10deg);
   background: #241f35;
   color: #fff6d9;
@@ -450,7 +453,7 @@ h2 {
   border: 2px solid var(--ink);
   border-radius: 15px;
   background: #b4e4de;
-  padding: 15px 20px;
+  padding: 12px 19px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -459,6 +462,7 @@ h2 {
   width: 100%;
   box-shadow: 0 4px #241f35;
   transition: transform 0.18s;
+  gap: 8px;
 }
 .lot:nth-child(2) {
   background: #fbcfc3;
@@ -483,10 +487,11 @@ h2 {
   padding: 3px 9px;
   border: 1.5px solid;
   border-radius: 6px;
+  white-space: nowrap;
 }
 .lot img {
   width: 78%;
-  height: clamp(108px, 13vw, 154px);
+  height: clamp(100px, 11vw, 131px);
   object-fit: contain;
 }
 .lot strong {
@@ -498,7 +503,7 @@ h2 {
 }
 .lot em {
   display: block;
-  margin: 14px 0 4px;
+  margin: 3px 0;
   background: #fffef7;
   border: 2px solid #261e35;
   border-radius: 25px;
@@ -515,9 +520,10 @@ h2 {
     inset 0 0 0 4px #fff9dc;
 }
 #answer {
-  margin: 22px 0 8px;
+  margin: 18px 0 10px;
   font-size: 1.1rem;
   font-weight: 760;
+  scroll-margin: 24px 0;
 }
 #proof > div {
   border-block: 1px dashed #8c7a64;
@@ -527,23 +533,26 @@ h2 {
 #proof:empty {
   display: none;
 }
-#proof button,
+#proof button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 39px;
+}
 #clear {
   text-decoration: underline;
   text-underline-offset: 3px;
+  font-size: 0.9rem;
 }
 #proof .flow {
   font-size: 0.9rem;
   margin-top: 6px;
+  gap: 12px;
 }
 #game .note {
   font-size: 0.82rem;
 }
 #countrow {
   margin: 22px 0 12px;
-}
-#clear {
-  font-size: 0.9rem;
 }
 .filters {
   display: grid;
@@ -581,6 +590,8 @@ h2 {
   font:
     780 1.25rem Title,
     DM;
+  text-align: right;
+  max-width: min(230px, 35vw);
 }
 #sales small {
   grid-column: 1/-1;
@@ -600,12 +611,230 @@ h2 {
   margin-top: 14px;
   font-size: 1.6rem;
 }
+header {
+  background: linear-gradient(135deg, #ff9861, #ffbb68);
+  border-bottom: 2px solid;
+}
+.hero > div:first-child {
+  display: grid;
+  grid-template-columns: minmax(350px, auto) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(14px, 4vw, 45px);
+}
+.kicker {
+  grid-column: 1;
+}
+.hero [data-coolcode-commitments] {
+  grid-column: 1;
+  margin-top: 4px;
+}
+#main {
+  margin-top: 18px;
+}
+#app {
+  scroll-margin-top: 10px;
+}
+.lot .top span {
+  text-align: right;
+}
+.ticket {
+  display: grid;
+  place-items: center;
+  transform: rotate(-5deg);
+  background: #fff6dd;
+  border: 2px solid;
+  border-radius: 6px;
+  box-shadow: 4px 4px var(--ink);
+  padding: 4px 12px;
+  margin: 12px 0;
+  font:
+    800 clamp(1.3rem, 4vw, 2.3rem) Title,
+    DM,
+    sans-serif;
+  max-width: 96%;
+  min-width: 0;
+}
+.ticket span {
+  border-top: 1px dashed;
+  padding-top: 6px;
+  font:
+    700 0.825rem DM,
+    sans-serif;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+#advance,
+#drawPair {
+  padding: 13px 22px;
+}
+#gameActions {
+  justify-content: flex-start;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+#challengeHelp {
+  color: var(--muted);
+}
+#classic {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#proof .btn {
+  text-decoration: none;
+  background: #ffe992;
+  border-color: var(--ink);
+}
+#result {
+  flex: 1 1 245px;
+}
+#presets button,
+#gameActions button {
+  min-height: 39px;
+}
+#comparison {
+  margin-bottom: 16px;
+}
+.draw {
+  border: 2px solid;
+  background: #ffde55;
+  padding: 14px 18px;
+  border-radius: 12px;
+}
+.draw p {
+  margin-top: 4px;
+  color: var(--ink);
+}
+.draw h3 {
+  font-family: Title, DM, sans-serif;
+  font-size: 1.25rem;
+}
+.draw:has(:disabled) {
+  background: #f9efd2;
+}
+.draw button:disabled {
+  opacity: 0.75;
+}
+.legend {
+  font-size: 0.86rem;
+  justify-content: flex-start;
+  margin: 14px 0 5px;
+}
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#range {
+  margin-left: auto;
+  font-weight: 680;
+}
+.soldKey {
+  background: #15736a;
+  width: 24px;
+  height: 9px;
+  border-radius: 10px;
+}
+.bar {
+  background: #15736a;
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.bidKey {
+  display: block;
+  width: 3px;
+  height: 17px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--field);
+}
+.track {
+  display: block;
+  grid-column: 1/-1;
+  width: 100%;
+  position: relative;
+  margin: 9px 0 4px;
+  height: 9px;
+  border-radius: 10px;
+  background: #e6e1d2;
+}
+.track .bidKey {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.lot .track {
+  background: #fffaf0;
+  border: 1.5px solid;
+  height: 15px;
+  margin: 0 0 5px;
+}
+.lot .bar {
+  background: var(--ink);
+}
+.lot:nth-child(2) .bar {
+  background: #a8331e;
+}
+#sales summary:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#sales .warning {
+  font-weight: 750;
+  color: #8e3718;
+}
+#sales .track {
+  margin: 7px 0 3px;
+}
+#sales summary:focus-visible {
+  border-radius: 4px;
+}
+#sales details[open] {
+  background: #f9f3dc;
+}
+#summary {
+  scroll-margin-top: 14px;
+}
+#sales .lens {
+  padding: 12px 14px 9px;
+  max-width: 540px;
+  margin-top: 14px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+#sales .lens .track {
+  margin: 12px 0 6px;
+}
+#sales .lens .row {
+  font-size: 0.82rem;
+}
+#sales details[open] .flow {
+  margin-block: 8px;
+}
+.hero cc-notice {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lot .bar {
+    animation: revealPrice 0.4s ease-out;
+    transform-origin: left;
+  }
+  @keyframes revealPrice {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
 @media (max-width: 800px) {
   .filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .lot {
-    padding: 13px 10px;
+    padding: 12px;
   }
   #lots,
   #proof {
@@ -613,7 +842,7 @@ h2 {
   }
   #game,
   #archive {
-    padding: 19px 16px;
+    padding: 18px 16px;
   }
   .lot .top {
     font-size: 0.77rem;
@@ -625,81 +854,107 @@ h2 {
     flex-shrink: 0;
   }
   .hero {
-    padding: 21px 0;
+    padding: 10px 0;
   }
   .lot img {
     width: 88%;
+  }
+  .hero > div:first-child {
+    display: block;
+  }
+  .intro {
+    margin-top: 3px;
+    font-size: 0.97rem;
+  }
+  .hero [data-coolcode-commitments] {
+    margin-top: 4px;
+  }
+  #range {
+    flex-basis: 100%;
   }
 }
 @media (max-width: 610px) {
   .hero {
     position: relative;
+    display: block;
+    padding: 8px 0;
   }
   .stamp {
     position: absolute;
     right: 0;
-    top: 23px;
-    width: 21%;
+    top: 10px;
+    width: 19%;
     margin-right: 0;
+    max-width: 78px;
   }
   h1 {
-    font-size: 15.7vw;
+    font-size: clamp(2.5rem, 11.5vw, 3.7rem);
   }
   .intro {
     font-size: 1rem;
-    margin-top: 9px;
+    margin-top: 3px;
+    max-width: 100%;
+    line-height: 1.3;
   }
   .switch {
     display: flex;
   }
   .switch button {
     font-size: 0.92rem;
-    padding: 11px 3px;
+    padding: 10px 3px;
     text-align: center;
     flex: 1;
   }
   #game,
   #archive {
     border-radius: 0 0 18px 18px;
-    padding: 14px 12px 17px;
+    padding: 12px 10px 15px;
   }
   #lots {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
   #lots:after {
-    display: none;
+    display: block;
+    font-size: 0.75rem;
+    padding: 6px 5px;
+    top: 36%;
+    border: 2px solid #fffdf0;
   }
   .lot {
-    display: grid;
-    grid-template-columns: 36% minmax(0, 1fr);
-    gap: 6px 8px;
-    text-align: left;
-    padding: 12px 11px;
-    justify-items: start;
+    display: flex;
+    gap: 4px;
+    text-align: center;
+    padding: 7px;
+    align-items: center;
+    justify-content: flex-start;
   }
   .lot img {
-    grid-column: 1;
-    grid-row: 1/4;
-    width: 100%;
-    height: auto;
+    width: 96%;
+    height: clamp(65px, 18vw, 100px);
   }
   .lot .top {
     font-size: 0.74rem;
     line-height: 1.18;
     justify-content: flex-start;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 36px;
   }
   .lot .top b {
     padding: 2px 4px;
     white-space: nowrap;
+    border-radius: 5px;
   }
   .lot strong {
-    font-size: 1.02rem;
+    font-size: 1rem;
+    line-height: 1.1;
   }
   .lot em {
-    margin: 1px 0 0;
-    padding: 5px 11px;
-    font-size: 0.85rem;
+    margin: auto 0 0;
+    padding: 5px 9px;
+    font-size: 0.81rem;
+    max-width: 100%;
   }
   .heading h2 {
     font-size: 1.4rem;
@@ -709,18 +964,20 @@ h2 {
     padding: 3px 8px;
   }
   .heading {
-    margin-bottom: 11px;
+    margin-bottom: 8px;
+    gap: 4px;
   }
   #proof {
     grid-template-columns: 1fr;
     gap: 0;
   }
   #answer {
-    font-size: 1rem;
-    margin: 17px 0 10px;
+    font-size: 0.97rem;
+    margin: 16px 0 11px;
   }
   #proof > div {
-    border-top: 0;
+    border-block: 1px dashed #8c7a64;
+    border-bottom: none;
   }
   .filters {
     gap: 9px;
@@ -730,7 +987,7 @@ h2 {
     grid-column: 1/-1;
   }
   .filters select {
-    font-size: 0.91rem;
+    font-size: 1rem;
     padding: 10px 6px;
   }
   #sales summary {
@@ -741,27 +998,98 @@ h2 {
   }
   #sales summary b {
     font-size: 1.1rem;
+    text-align: left;
+    max-width: 100%;
+  }
+  header nav {
+    min-height: 40px;
+  }
+  .hero [data-coolcode-commitments] {
+    margin-top: 2px;
+    font-size: 0.86rem;
+  }
+  .kicker {
+    font-size: 0.65rem;
+  }
+  #main {
+    margin-top: 12px;
+  }
+  .lot .top span {
+    text-align: center;
+  }
+  .ticket {
+    padding: 4px 5px;
+  }
+  .ticket span {
+    font-size: 0.68rem;
+    letter-spacing: 0;
+  }
+  .lot .track {
+    height: 12px;
+  }
+  #answer button {
+    width: 100%;
+  }
+  #gameActions {
+    gap: 5px;
+  }
+  #proof .flow {
+    gap: 9px;
+  }
+  .draw {
+    padding: 12px;
+  }
+  #drawPair {
+    width: 100%;
+  }
+  .legend {
+    font-size: 0.81rem;
+    gap: 6px 12px;
+  }
+  .legend b {
+    flex-basis: 100%;
   }
 }
 @media (max-width: 360px) {
   .lot .top {
-    font-size: 0.68rem;
+    font-size: 0.7rem;
   }
   .lot strong {
-    font-size: 0.95rem;
+    font-size: 0.93rem;
   }
   #pages {
     font-size: 0.8rem;
-  }
-  .stamp {
-    top: 33px;
+    gap: 5px;
   }
   .kicker {
     max-width: 73%;
   }
+  #lots:after {
+    display: none;
+  }
+  .lot em {
+    font-size: 0.76rem;
+    padding: 4px 6px;
+  }
+  #game,
+  #archive {
+    padding-inline: 8px;
+  }
+  .intro {
+    font-size: 0.92rem;
+  }
+  .switch button {
+    font-size: 0.86rem;
+  }
 }
-
 @media print {
+  .lot .bar {
+    animation: none;
+  }
+  #score {
+    color: white !important;
+  }
+
   body,
   header,
   main,
@@ -792,7 +1120,7 @@ h2 {
   body {
     font-size: 12px;
   }
-  button,
+  button:not(.lot),
   .noprint,
   header nav,
   footer nav,
@@ -802,6 +1130,12 @@ h2 {
   }
   * {
     print-color-adjust: exact;
+  }
+  .draw,
+  #gameActions,
+  .switch,
+  #lots:after {
+    display: none;
   }
   .wrap {
     width: 100%;

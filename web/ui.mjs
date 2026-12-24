@@ -34,13 +34,13 @@ export function route(obj) {
     location.pathname + '#' + new URLSearchParams(obj),
   );
 }
-export function share(button) {
+export function share(button, url = () => location.href) {
   button.onclick = async () => {
     try {
-      await navigator.clipboard.writeText(location.href);
+      await navigator.clipboard.writeText(url());
       button.textContent = 'Link copied';
     } catch {
-      window.prompt('Copy this link', location.href);
+      window.prompt('Copy this link', url());
     }
     setTimeout(() => (button.textContent = button.dataset.text), 1800);
   };

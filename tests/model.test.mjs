@@ -5,7 +5,22 @@ const data = JSON.parse(
   readFileSync(new URL('../web/records.json', import.meta.url), 'utf8'),
 );
 
-import { index, select, high, dollars, shuffle } from '../web/model.mjs';
+import {
+  index,
+  select,
+  high,
+  dollars,
+  shuffle,
+  canPlay,
+  playable,
+  higherLot,
+  drawPair,
+  pairParams,
+  challengeKeys,
+  resolvePair,
+  difference,
+  scaleFor,
+} from '../web/model.mjs';
 const config = JSON.parse(
   readFileSync(new URL('../web/presets.json', import.meta.url)),
 );
@@ -57,4 +72,79 @@ test('each pair can be verified and scored', () => {
   assert.equal(dollars('117.5'), '$117.50');
   assert.equal(dollars('1200.0004'), '$1,200.0004');
   assert.match(dollars('-1'), /Review/);
+});
+
+test('original lots and custom searches can be shared without the search or solution', () => {
+  const rows = index(year(2025));
+  const canoes = select(rows, 'canoe', '', 'low');
+  const pair = drawPair(canoes, () => 0);
+  assert.deepEqual(
+    pair.map((r) => r[6]),
+    ['27', '49'],
+  );
+  const params = new URLSearchParams(pairParams(pair));
+  assert.equal(
+    params.toString(),
+    'view=challenge&a=2025-R5VA0019219&b=2025-R5MO0017378',
+  );
+  const keys = challengeKeys(params, ['2025']);
+  assert.deepEqual(resolvePair(keys, [rows, rows]), pair);
+  assert.throws(() => resolvePair(keys, [rows, []]));
+  assert.throws(() => resolvePair([keys[0], keys[0]], [rows, rows]));
+  assert.throws(() => challengeKeys(params, ['2024']));
+  params.set('b', '2025-../out');
+  assert.throws(() => challengeKeys(params, ['2025']));
+  const other = select(rows, 'helicopter', '', 'recent');
+  assert.equal(canPlay(other), true);
+  assert.equal(canPlay(select(rows, 'canoe', 'NS', 'recent')), false);
+  for (const [id, art] of config.rounds.flat()) {
+    assert.ok(playable(data.examples[id]));
+    assert.ok(
+      select(rows, config.related[art], '', 'recent').some((r) => r[0] === id),
+    );
+  }
+});
+
+test('no misleading pairs for a tie, hidden title, contract or uncertain source', () => {
+  const example = data.examples.R5HA0020062;
+  const other = data.examples.R5HA0018808;
+  const rejected = [
+    [4, 'Text withheld'],
+    [4, 'Period CONTRACT'],
+    [5, '-1'],
+    [6, '0'],
+    [8, true],
+  ].map(([k, v]) => {
+    const row = other.slice();
+    row[k] = v;
+    return row;
+  });
+  const tied = other.slice();
+  tied[6] = '115.00';
+  for (const rows of [[], [example], [example, tied], [example, ...rejected]]) {
+    assert.equal(canPlay(rows), false);
+    assert.equal(drawPair(rows), null);
+  }
+  assert.throws(() => higherLot([example, tied]));
+  assert.deepEqual(
+    drawPair([example, ...rejected, other], () => 0),
+    [example, other],
+  );
+});
+
+test('bid marks and sold bars share zero and the larger endpoint, retaining exact gaps', () => {
+  const rows = config.rounds[0].map(([id]) => data.examples[id]);
+  const scale = scaleFor(rows);
+  assert.equal(scale.max, 500);
+  assert.equal(scale.percent(0), 0);
+  assert.equal(scale.percent('115'), 23);
+  assert.equal(scale.percent('500'), 100);
+  assert.equal(scaleFor([]).percent(10), 0);
+  assert.equal(
+    scaleFor([[null, null, null, null, null, '120', '100']]).max,
+    120,
+  );
+  assert.equal(difference('500', '115'), '385');
+  assert.equal(difference('1.05', '1.10004'), '0.05004');
+  assert.equal(difference('2000000000000', '0.00001'), '1999999999999.99999');
 });

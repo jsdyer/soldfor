@@ -1,7 +1,7 @@
 {
   "id": "soldfor",
   "title": "Sold For",
-  "description": "Guess which surplus lot sold for more. Search federal auction records by item and town to compare minimum bids with final prices.",
+  "description": "Guess which federal auction lot sold for more. Search by item or town to compare minimum bids with sold prices and challenge a friend.",
   "category": "disclosures",
   "tags": [
     "GCSurplus",
@@ -10,7 +10,9 @@
     "used equipment",
     "vehicles",
     "government sales",
-    "price game"
+    "price game",
+    "minimum bids",
+    "auction challenge"
   ],
   "icon": "gavel",
   "url": "/soldfor/",

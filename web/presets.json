@@ -66,7 +66,22 @@
     "Telescope",
     "Langley",
     "Zamboni",
-    "Bedford"
+    "Bedford",
+    "Helicopter"
   ],
-  "pageSize": 12
+  "pageSize": 12,
+  "related": {
+    "piano": "Piano",
+    "canoe": "Canoe",
+    "scope": "Telescope",
+    "boat": "Boat",
+    "raft": "Zodiac",
+    "ice": "Zamboni",
+    "sewing": "Sewing",
+    "console": "Sony",
+    "hockey": "Hockey",
+    "camera": "Nikon",
+    "fleet": "Canoe",
+    "space": "Discovery"
+  }
 }
